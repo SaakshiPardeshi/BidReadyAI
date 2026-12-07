@@ -1,0 +1,12 @@
+package com.bidready.ai.compliance.domain;
+
+public enum ComplianceStatus {
+    VERIFIED_COMPLIANT,
+    VERIFIED_NON_COMPLIANT,
+    PARTIALLY_COMPLIANT,
+    MISSING_EVIDENCE,
+    NEEDS_MANUAL_REVIEW,
+    NOT_APPLICABLE,
+    UNVERIFIABLE,
+    VERIFICATION_PENDING
+}

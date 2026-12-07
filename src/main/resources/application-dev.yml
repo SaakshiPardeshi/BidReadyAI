@@ -1,0 +1,5 @@
+logging:
+  level:
+    com.bidready.ai: DEBUG
+    org.flywaydb: INFO
+    org.springframework.ai: INFO

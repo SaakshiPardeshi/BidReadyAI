@@ -1,0 +1,14 @@
+package com.bidready.ai.verification.domain;
+
+public enum CaseStatus {
+    DRAFT,
+    DOCUMENTS_COLLECTED,
+    PROCESSING,
+    REVIEW_REQUIRED,
+    CLARIFICATION_REQUESTED,
+    READY_FOR_DECISION,
+    APPROVED_ELIGIBLE,
+    CONDITIONALLY_ELIGIBLE,
+    REJECTED_NON_COMPLIANT,
+    ARCHIVED
+}
