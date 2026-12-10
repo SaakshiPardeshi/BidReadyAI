@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD}
+  ai:
+    openai:
+      api-key: ${AI_API_KEY:}
+
+bidready:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    auth-rate-limit-per-minute: 20
+
+vaadin:
+  production-mode: true
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    com.bidready.ai: INFO
+    org.springframework.security: WARN
