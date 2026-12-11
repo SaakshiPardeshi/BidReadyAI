@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: bidready-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-bidready}
+      POSTGRES_USER: ${DB_USER:-bidready_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bidready_dev_pass}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - bidready_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-bidready_app} -d ${DB_NAME:-bidready}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bidready-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bidready-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-bidready}
+      DB_USER: ${DB_USER:-bidready_app}
+      DB_PASSWORD: ${DB_PASSWORD:-bidready_dev_pass}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com}
+      AI_API_KEY: ${AI_API_KEY:-placeholder-not-configured}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-gpt-4o-mini}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-text-embedding-3-small}
+      AI_EMBEDDING_DIMENSIONS: ${AI_EMBEDDING_DIMENSIONS:-1536}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-long-random-256-bit-secret-key-in-env}
+    volumes:
+      - bidready_vault:/app/vault-storage
+
+volumes:
+  bidready_pgdata:
+  bidready_vault:
